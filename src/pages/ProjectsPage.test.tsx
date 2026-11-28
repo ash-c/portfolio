@@ -113,7 +113,7 @@ it('renders any number of additional projects, preferring detail pages over exte
       description: 'A library with both a detail page and a public site.',
       techStack: ['TypeScript'],
       link: 'https://example.com/library',
-      details: { introduction: 'Intro', sections: [] },
+      details: { description: ['Intro'], techStack: [] },
     },
     {
       slug: 'odd-one-out',

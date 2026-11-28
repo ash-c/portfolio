@@ -1,22 +1,15 @@
-export type ProjectSection = {
-  title: string;
-  paragraphs: string[];
-};
-
 export type ProjectLink = {
   label: string;
   href: string;
 };
 
-export type ProjectRetrospective = {
-  paragraphs: string[];
-};
-
 export type ProjectDetails = {
-  introduction: string;
-  sections: ProjectSection[];
+  description: string[];
+  techStack: string[];
+  role?: string[];
+  retrospectives?: string[];
   demo?: ProjectLink;
-  retrospective?: ProjectRetrospective;
+  heroImage?: string;
 };
 
 export type Project = {
@@ -42,38 +35,18 @@ export const projects: Project[] = [
       'Through my work at The Access Group NZ, I primarily work on APS NZ Tax, helping accountants prepare and file tax returns directly with IRD.',
     techStack: ['TypeScript', 'React', 'Serverless', 'AWS', 'Kafka'],
     details: {
-      introduction:
-        'APS NZ Tax is the main focus of my professional work as a software engineer at The Access Group NZ.',
-      sections: [
-        {
-          title: 'Overview',
-          paragraphs: [
-            'At The Access Group NZ, I primarily work on APS NZ Tax. It helps accountants prepare tax returns and file them directly with IRD.',
-          ],
-        },
-        {
-          title: 'Hybrid desktop and cloud architecture',
-          paragraphs: [
-            'APS combines an established desktop application with a modern cloud website. Kafka synchronises data between the two in both directions, and the desktop software also calls cloud APIs directly.',
-          ],
-        },
-        {
-          title: 'Cloud tax return preparation',
-          paragraphs: [
-            'I led the technical planning for moving tax return preparation to the cloud and built its first iteration, moving preparation away from desktop software that is approximately 30 years old.',
-            'This work is one part of the wider APS product, which is built and maintained by a team.',
-          ],
-        },
-        {
-          title: 'Broader cloud responsibilities',
-          paragraphs: [
-            'I am expanding into other areas of the APS cloud platform. I also work on security remediation and infrastructure-as-code hardening, and I monitor security findings for the projects I own.',
-          ],
-        },
-        {
-          title: 'Development approach',
-          paragraphs: ['I use AI-assisted development with Devin as part of how I build software.'],
-        },
+      description: [
+        'APS NZ Tax is the main focus of my professional work at The Access Group NZ. It helps accountants prepare tax returns and file them directly with IRD.',
+      ],
+      techStack: [
+        'APS is built with TypeScript and React, running on serverless AWS, with Kafka connecting its systems.',
+        'APS combines an established desktop application with a modern cloud website. Kafka synchronises data between the two in both directions, and the desktop software also calls cloud APIs directly.',
+      ],
+      role: [
+        'I led the technical planning for moving tax return preparation to the cloud and built its first iteration, moving preparation away from desktop software that is approximately 30 years old.',
+        'This work is one part of the wider APS product, which is built and maintained by a team.',
+        'I am expanding into other areas of the APS cloud platform. I also work on security remediation and infrastructure-as-code hardening, and I monitor security findings for the projects I own.',
+        'I use AI-assisted development with Devin as part of how I build software.',
       ],
       demo: {
         label: 'Watch the APS NZ software demo on YouTube',

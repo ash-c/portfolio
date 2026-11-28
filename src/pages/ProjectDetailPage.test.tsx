@@ -22,46 +22,47 @@ const expectSecureExternalLink = (link: HTMLElement, href: string) => {
   );
 };
 
-it('shows the APS case study with its sections, technologies, and demo link', () => {
+const getSection = (name: string) =>
+  screen.getByRole('heading', { level: 2, name }).closest('section') as HTMLElement;
+
+it('shows the APS case study in fixed sections with the demo under Description', () => {
   renderDetail('/projects/access-aps-nz');
 
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
   expect(screen.getByRole('heading', { level: 1, name: 'Access APS NZ' })).toBeVisible();
   expect(
     screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
-  ).toEqual([
-    'Overview',
-    'Hybrid desktop and cloud architecture',
-    'Cloud tax return preparation',
-    'Broader cloud responsibilities',
-    'Development approach',
-    'Demo',
-  ]);
+  ).toEqual(['Description', 'Tech stack', 'My role']);
 
-  expect(screen.getAllByText(/The Access Group NZ/).length).toBeGreaterThan(0);
-  expect(screen.getByText(/I primarily work on APS NZ Tax/)).toBeVisible();
-  expect(screen.getByText(/file them directly with IRD/)).toBeVisible();
-  expect(
-    screen.getByText(/Kafka synchronises data between the two in both directions/),
-  ).toHaveTextContent(/desktop software also calls cloud APIs directly/);
-  expect(screen.getByText(/I led the technical planning/)).toHaveTextContent(
-    /approximately 30 years old/,
+  const description = within(getSection('Description'));
+  expect(description.getByText(/The Access Group NZ/)).toHaveTextContent(
+    /file them directly with IRD/,
   );
-  expect(screen.getByText(/built and maintained by a team/)).toBeVisible();
-  expect(
-    screen.getByText(/security remediation and infrastructure-as-code hardening/),
-  ).toBeVisible();
-  expect(screen.getByText(/monitor security findings for the projects I own/)).toBeVisible();
-  expect(screen.getByText(/AI-assisted development with Devin/)).toBeVisible();
-  for (const technology of ['TypeScript', 'React', 'Serverless', 'AWS', 'Kafka']) {
-    expect(screen.getByText(technology)).toBeVisible();
-  }
-
   expectSecureExternalLink(
-    screen.getByRole('link', { name: 'Watch the APS NZ software demo on YouTube' }),
+    description.getByRole('link', { name: 'Watch the APS NZ software demo on YouTube' }),
     'https://www.youtube.com/watch?v=yV0DkaFV2pM',
   );
-  expect(screen.queryByRole('heading', { name: 'Retrospective' })).not.toBeInTheDocument();
+
+  const techStack = within(getSection('Tech stack'));
+  const stackSummary = techStack.getByText(/built with TypeScript/);
+  for (const technology of ['TypeScript', 'React', 'serverless AWS', 'Kafka']) {
+    expect(stackSummary).toHaveTextContent(technology);
+  }
+  expect(
+    techStack.getByText(/Kafka synchronises data between the two in both directions/),
+  ).toHaveTextContent(/desktop software also calls cloud APIs directly/);
+
+  const role = within(getSection('My role'));
+  expect(role.getByText(/I led the technical planning/)).toHaveTextContent(
+    /approximately 30 years old/,
+  );
+  expect(role.getByText(/built and maintained by a team/)).toBeVisible();
+  expect(
+    role.getByText(/security remediation and infrastructure-as-code hardening/),
+  ).toHaveTextContent(/monitor security findings for the projects I own/);
+  expect(role.getByText(/AI-assisted development with Devin/)).toBeVisible();
+
+  expect(screen.queryByRole('heading', { name: /Retrospective|Demo/ })).not.toBeInTheDocument();
   expect(screen.queryByText(/ArmorCode|SonarQube|Mend\b/)).not.toBeInTheDocument();
   expect(screen.queryByText(/coming soon/i)).not.toBeInTheDocument();
 });
@@ -87,7 +88,7 @@ it.each(['/projects/not-a-project', '/projects/portfolio-website'])(
   },
 );
 
-it('shows optional external and retrospective content only when provided', () => {
+it('shows optional link, role, and retrospectives only when provided', () => {
   const extra: Project[] = [
     {
       slug: 'full-project',
@@ -96,17 +97,19 @@ it('shows optional external and retrospective content only when provided', () =>
       techStack: ['Go'],
       link: 'https://example.com/full',
       details: {
-        introduction: 'Full introduction',
-        sections: [{ title: 'Background', paragraphs: ['First paragraph', 'Second paragraph'] }],
-        retrospective: { paragraphs: ['What I would do differently'] },
+        description: ['First paragraph', 'Second paragraph'],
+        techStack: ['Built with Go'],
+        role: ['I built the API'],
+        retrospectives: ['What I would do differently'],
+        heroImage: 'custom-hero.jpg',
       },
     },
     {
-      slug: 'empty-retrospective',
-      title: 'Empty Retrospective',
+      slug: 'personal-project',
+      title: 'Personal Project',
       description: 'Summary',
       techStack: ['Rust'],
-      details: { introduction: 'Intro', sections: [], retrospective: { paragraphs: [] } },
+      details: { description: ['Intro'], techStack: ['Built with Rust'], retrospectives: [] },
     },
   ];
   const originalLength = projects.length;
@@ -115,21 +118,25 @@ it('shows optional external and retrospective content only when provided', () =>
   try {
     const { unmount } = renderDetail('/projects/full-project');
     expect(screen.getByRole('heading', { level: 1, name: 'Full Project' })).toBeVisible();
-    expect(screen.getByText('Second paragraph')).toBeVisible();
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(['Description', 'Tech stack', 'My role', 'Retrospectives']);
+    expect(within(getSection('Description')).getByText('Second paragraph')).toBeVisible();
+    expect(within(getSection('My role')).getByText('I built the API')).toBeVisible();
+    expect(
+      within(getSection('Retrospectives')).getByText('What I would do differently'),
+    ).toBeVisible();
     expectSecureExternalLink(
       screen.getByRole('link', { name: 'Visit Full Project' }),
       'https://example.com/full',
     );
-    const retrospective = screen.getByRole('heading', { level: 2, name: 'Retrospective' });
-    expect(
-      within(retrospective.parentElement!).getByText('What I would do differently'),
-    ).toBeVisible();
-    expect(screen.queryByRole('heading', { name: 'Demo' })).not.toBeInTheDocument();
     unmount();
 
-    renderDetail('/projects/empty-retrospective');
-    expect(screen.getByRole('heading', { level: 1, name: 'Empty Retrospective' })).toBeVisible();
-    expect(screen.queryByRole('heading', { name: 'Retrospective' })).not.toBeInTheDocument();
+    renderDetail('/projects/personal-project');
+    expect(screen.getByRole('heading', { level: 1, name: 'Personal Project' })).toBeVisible();
+    expect(
+      screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+    ).toEqual(['Description', 'Tech stack']);
     expect(screen.queryByRole('link', { name: /^Visit/ })).not.toBeInTheDocument();
   } finally {
     projects.splice(originalLength);

@@ -35,7 +35,7 @@ it('shows the real projects in order with their summaries and technologies', () 
   ).toBeVisible();
   expect(
     screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
-  ).toEqual(['Portfolio Website', 'Access APS NZ']);
+  ).toEqual(['Portfolio Website', 'Access APS']);
 
   for (const { title, description, techStack } of projects) {
     const card = within(cardFor(title));
@@ -66,15 +66,15 @@ it('gives the APS card a single title link to its detail page', () => {
   const links = screen.getAllByRole('link');
   expect(links).toHaveLength(1);
   const [link] = links;
-  expect(link).toHaveAccessibleName('Access APS NZ');
-  expect(link).toHaveTextContent(/^Access APS NZ$/);
-  expect(link).toHaveAttribute('href', '/projects/access-aps-nz');
+  expect(link).toHaveAccessibleName('Access APS');
+  expect(link).toHaveTextContent(/^Access APS$/);
+  expect(link).toHaveAttribute('href', '/projects/access-aps');
   expect(link).not.toHaveAttribute('target');
 
-  const heading = screen.getByRole('heading', { level: 2, name: 'Access APS NZ' });
+  const heading = screen.getByRole('heading', { level: 2, name: 'Access APS' });
   expect(heading).toContainElement(link);
-  const card = within(cardFor('Access APS NZ'));
-  expect(card.getByText(/I primarily work on APS NZ Tax/)).toBeVisible();
+  const card = within(cardFor('Access APS'));
+  expect(card.getByText(/I build APS NZ Tax/)).toBeVisible();
   expect(card.getByText('Kafka')).toBeVisible();
   expect(card.getByText('Read more')).toBeVisible();
   expect(card.getAllByRole('link')).toEqual([link]);
@@ -92,7 +92,7 @@ it('opens the APS detail route when the focused card is activated with Enter', a
   );
 
   await user.tab();
-  expect(screen.getByRole('link', { name: 'Access APS NZ' })).toHaveFocus();
+  expect(screen.getByRole('link', { name: 'Access APS' })).toHaveFocus();
   await user.keyboard('{Enter}');
 
   expect(screen.getByRole('heading', { level: 1, name: 'Detail route' })).toBeVisible();
@@ -142,5 +142,5 @@ it('renders any number of additional projects, preferring detail pages over exte
     expect(screen.getAllByRole('link')).toHaveLength(3);
   });
 
-  expect(projects.map(({ slug }) => slug)).toEqual(['portfolio-website', 'access-aps-nz']);
+  expect(projects.map(({ slug }) => slug)).toEqual(['portfolio-website', 'access-aps']);
 });

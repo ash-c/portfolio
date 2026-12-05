@@ -7,6 +7,11 @@
   SITE_URL = "https://ashcrockett.netlify.app"
 
 [[redirects]]
+  from = "/projects/access-aps-nz"
+  to = "/projects/access-aps"
+  status = 301
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

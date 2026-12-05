@@ -26,41 +26,46 @@ const getSection = (name: string) =>
   screen.getByRole('heading', { level: 2, name }).closest('section') as HTMLElement;
 
 it('shows the APS case study in fixed sections with the demo under Description', () => {
-  renderDetail('/projects/access-aps-nz');
+  renderDetail('/projects/access-aps');
 
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-  expect(screen.getByRole('heading', { level: 1, name: 'Access APS NZ' })).toBeVisible();
+  expect(screen.getByRole('heading', { level: 1, name: 'Access APS' })).toBeVisible();
   expect(
     screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
   ).toEqual(['Description', 'Tech stack', 'My role']);
 
   const description = within(getSection('Description'));
-  expect(description.getByText(/The Access Group NZ/)).toHaveTextContent(
-    /file them directly with IRD/,
+  expect(description.getByText(/practice management, tax and compliance suite/)).toHaveTextContent(
+    /accounting firms in Australia and New Zealand/,
   );
+  expect(description.getByText(/Access Evo/)).toHaveTextContent(/Copilot AI/);
   expectSecureExternalLink(
-    description.getByRole('link', { name: 'Watch the APS NZ software demo on YouTube' }),
+    description.getByRole('link', { name: 'Watch the APS NZ Tax demo on YouTube' }),
     'https://www.youtube.com/watch?v=yV0DkaFV2pM',
   );
 
   const techStack = within(getSection('Tech stack'));
   const stackSummary = techStack.getByText(/built with TypeScript/);
-  for (const technology of ['TypeScript', 'React', 'serverless AWS', 'Kafka']) {
+  for (const technology of ['TypeScript', 'React', 'Serverless AWS', 'DynamoDB', 'MySQL']) {
     expect(stackSummary).toHaveTextContent(technology);
   }
-  expect(
-    techStack.getByText(/Kafka synchronises data between the two in both directions/),
-  ).toHaveTextContent(/desktop software also calls cloud APIs directly/);
+  const kafka = techStack.getByText(/Kafka connects the two/);
+  expect(kafka).toHaveTextContent(/both directions/);
+  expect(kafka).toHaveTextContent(/desktop software also calls cloud APIs directly/);
+  expect(techStack.getByText(/Devin AI, provided to us by The Access Group/)).toBeVisible();
 
   const role = within(getSection('My role'));
+  const primaryRole = role.getByText(/primary role has been on APS NZ Tax/);
+  expect(primaryRole).toHaveTextContent(/file them directly with IRD/);
+  expect(primaryRole).toHaveTextContent(/reconcile their clients' tax positions/);
   expect(role.getByText(/I led the technical planning/)).toHaveTextContent(
     /approximately 30 years old/,
   );
-  expect(role.getByText(/built and maintained by a team/)).toBeVisible();
-  expect(
-    role.getByText(/security remediation and infrastructure-as-code hardening/),
-  ).toHaveTextContent(/monitor security findings for the projects I own/);
-  expect(role.getByText(/AI-assisted development with Devin/)).toBeVisible();
+  expect(role.getByText(/mostly on security fixes/)).toHaveTextContent(
+    /infrastructure-as-code hardening/,
+  );
+  expect(role.queryByText(/Devin/)).not.toBeInTheDocument();
+  expect(role.queryByText(/built and maintained by a team/)).not.toBeInTheDocument();
 
   expect(screen.queryByRole('heading', { name: /Retrospective|Demo/ })).not.toBeInTheDocument();
   expect(screen.queryByText(/ArmorCode|SonarQube|Mend\b/)).not.toBeInTheDocument();
@@ -68,7 +73,7 @@ it('shows the APS case study in fixed sections with the demo under Description',
 });
 
 it('returns to the projects list from the back link', async () => {
-  const { user } = renderDetail('/projects/access-aps-nz');
+  const { user } = renderDetail('/projects/access-aps');
 
   await user.click(screen.getByRole('link', { name: 'Back to projects' }));
 
@@ -142,5 +147,5 @@ it('shows optional link, role, and retrospectives only when provided', () => {
     projects.splice(originalLength);
   }
 
-  expect(projects.map(({ slug }) => slug)).toEqual(['portfolio-website', 'access-aps-nz']);
+  expect(projects.map(({ slug }) => slug)).toEqual(['portfolio-website', 'access-aps']);
 });

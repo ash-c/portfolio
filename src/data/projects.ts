@@ -29,27 +29,28 @@ export const projects: Project[] = [
     techStack: ['React', 'TypeScript', 'Chakra UI'],
   },
   {
-    slug: 'access-aps-nz',
-    title: 'Access APS NZ',
+    slug: 'access-aps',
+    title: 'Access APS',
     description:
-      'Through my work at The Access Group NZ, I primarily work on APS NZ Tax, helping accountants prepare and file tax returns directly with IRD.',
-    techStack: ['TypeScript', 'React', 'Serverless', 'AWS', 'Kafka'],
+      "At The Access Group NZ, I build APS NZ Tax, which lets accountants prepare and file tax returns with IRD and reconcile their clients' tax positions.",
+    techStack: ['TypeScript', 'React', 'Serverless', 'AWS', 'DynamoDB', 'MySQL', 'Kafka'],
     details: {
       description: [
-        'APS NZ Tax is the main focus of my professional work at The Access Group NZ. It helps accountants prepare tax returns and file them directly with IRD.',
+        'Access APS is a complete practice management, tax and compliance suite for accounting firms in Australia and New Zealand. Workflow, timesheets and billing, CRM, reporting, the XPA ledger and tax software all sit together in one connected platform.',
+        'That platform is backed by more than 30 years of compliance software development, and now includes Access Evo, which brings AI features such as Copilot AI and a refreshed user experience.',
       ],
       techStack: [
-        'APS is built with TypeScript and React, running on serverless AWS, with Kafka connecting its systems.',
-        'APS combines an established desktop application with a modern cloud website. Kafka synchronises data between the two in both directions, and the desktop software also calls cloud APIs directly.',
+        'Behind the suite, an established desktop application works alongside a modern cloud platform built with TypeScript and React on Serverless AWS, with DynamoDB and MySQL databases running in AWS.',
+        'Kafka connects the two, synchronising data between the cloud and desktop solutions in both directions, while the desktop software also calls cloud APIs directly.',
+        'Devin AI, provided to us by The Access Group, is part of how our team develops every day.',
       ],
       role: [
-        'I led the technical planning for moving tax return preparation to the cloud and built its first iteration, moving preparation away from desktop software that is approximately 30 years old.',
-        'This work is one part of the wider APS product, which is built and maintained by a team.',
-        'I am expanding into other areas of the APS cloud platform. I also work on security remediation and infrastructure-as-code hardening, and I monitor security findings for the projects I own.',
-        'I use AI-assisted development with Devin as part of how I build software.',
+        "For nearly all of my time on Access APS, my primary role has been on APS NZ Tax, which lets accountants prepare tax returns and file them directly with IRD. We also retrieve transactional data from IRD, so accountants can reconcile their clients' tax positions.",
+        'Along the way, I led the technical planning for moving tax return preparation to the cloud and built its first iteration, replacing workflows in desktop software that is approximately 30 years old.',
+        'More recently, I have been working across other parts of APS, mostly on security fixes and infrastructure-as-code hardening.',
       ],
       demo: {
-        label: 'Watch the APS NZ software demo on YouTube',
+        label: 'Watch the APS NZ Tax demo on YouTube',
         href: 'https://www.youtube.com/watch?v=yV0DkaFV2pM',
       },
     },

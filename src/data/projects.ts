@@ -1,3 +1,4 @@
+import accessApsIcon from '../assets/access-aps-icon.png';
 import apsNzTaxClientReturns from '../assets/aps-nz-tax-client-returns.jpg';
 import mtTaranaki from '../assets/mt-taranaki.jpg';
 
@@ -55,7 +56,7 @@ export const projects: Project[] = [
     description:
       "At The Access Group NZ, I build APS NZ Tax, which lets accountants prepare and file tax returns with IRD and reconcile their clients' tax positions.",
     techStack: ['TypeScript', 'React', 'Serverless', 'AWS', 'DynamoDB', 'MySQL', 'Kafka'],
-    image: { src: apsNzTaxClientReturns, alt: 'The APS NZ Tax client returns list' },
+    image: { src: accessApsIcon, alt: 'Access APS product icon' },
     details: {
       description: [
         'Access APS is a complete practice management, tax and compliance suite for accounting firms in Australia and New Zealand. Workflow, timesheets and billing, CRM, reporting, the XPA ledger and tax software all sit together in one connected platform.',

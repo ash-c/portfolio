@@ -12,7 +12,7 @@ Ash Crockett's portfolio: a React 19 + TypeScript SPA styled with Chakra UI 3 (E
 
 - Components are named arrow-function exports (`export const NavBar = () => ...`); ESLint forbids default exports.
 - Style with Chakra primitives, style props, and tokens in `src/theme.ts`. Don't add CSS files; the webpack CSS rule is unused.
-- Import images as modules; add a type in `src/assets.d.ts` for any new extension (only `*.svg` and `*.jpg` exist).
+- Import images as modules; add a type in `src/assets.d.ts` for any new extension (only `*.svg`, `*.jpg` and `*.png` exist).
 - Pages live in `src/pages/` and are lazy-loaded in `src/App.tsx`. Shared components go in `src/components/`; page-specific sections in `src/components/<page>/` (e.g. `home/`).
 - Netlify reads `netlify.toml`: `npm run build`, publish `dist`, Node 24, and a `/* -> /index.html` SPA redirect.
 

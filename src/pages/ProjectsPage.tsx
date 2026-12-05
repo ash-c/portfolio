@@ -12,12 +12,14 @@ import {
 import { Link as RouterLink } from 'react-router-dom';
 import { getProjectDetailPath, projects, type Project } from '../data/projects';
 
-const cardRows = 5;
+const cardRows = 4;
 
 const cardStyles = {
   display: 'grid',
   gridTemplateRows: 'subgrid',
   gridRow: `span ${cardRows}`,
+  gridTemplateColumns: 'auto 1fr',
+  columnGap: 4,
   mb: 6,
   bg: 'white',
   borderWidth: '1px',
@@ -95,20 +97,22 @@ const ProjectCard = ({ project }: { project: Project }) => {
         boxSize={16}
         objectFit="cover"
         borderRadius="md"
-        mb={2}
+        mb={3}
       />
-      <Heading as="h2" size="md" mb={2}>
+      <Heading as="h2" size="md" alignSelf="center" mb={3}>
         <ProjectCardTitle project={project} link={link} />
       </Heading>
-      <Text mb={3}>{project.description}</Text>
-      <HStack gap={2} flexWrap="wrap" alignSelf="end">
+      <Text gridColumn="1 / -1" mb={3}>
+        {project.description}
+      </Text>
+      <HStack gridColumn="1 / -1" gap={2} flexWrap="wrap" alignSelf="end">
         {project.techStack.map((tech) => (
           <Tag.Root key={tech} size="sm" variant="subtle" bg="highlight.100" color="highlight.900">
             <Tag.Label>{tech}</Tag.Label>
           </Tag.Root>
         ))}
       </HStack>
-      <Box pt={3} _empty={{ pt: 0 }}>
+      <Box gridColumn="1 / -1" pt={3} _empty={{ pt: 0 }}>
         {link && (
           <Text as="span" fontWeight="semibold" color="primary.600">
             {link.cue}

@@ -1,8 +1,7 @@
 import { Box, Container, Heading, Link as ChakraLink, Stack, Text } from '@chakra-ui/react';
-import type { ReactNode } from 'react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import mtTaranaki from '../assets/mt-taranaki.jpg';
-import { findProjectWithDetails } from '../data/projects';
+import { findProjectWithDetails, type ProjectLink } from '../data/projects';
 
 const linkStyles = {
   color: 'primary.600',
@@ -33,10 +32,10 @@ const ExternalLink = ({ href, children }: ExternalLinkProps) => (
 type DetailSectionProps = {
   title: string;
   paragraphs: string[];
-  children?: ReactNode;
+  link?: ProjectLink;
 };
 
-const DetailSection = ({ title, paragraphs, children }: DetailSectionProps) => (
+const DetailSection = ({ title, paragraphs, link }: DetailSectionProps) => (
   <Stack as="section" align="flex-start" gap={3}>
     <Heading as="h2" size="lg">
       {title}
@@ -44,7 +43,7 @@ const DetailSection = ({ title, paragraphs, children }: DetailSectionProps) => (
     {paragraphs.map((paragraph) => (
       <Text key={paragraph}>{paragraph}</Text>
     ))}
-    {children}
+    {link && <ExternalLink href={link.href}>{link.label}</ExternalLink>}
   </Stack>
 );
 
@@ -101,13 +100,15 @@ export const ProjectDetailPage = () => {
 
       <Container maxW="3xl" px={4} py={8}>
         <Stack gap={8}>
-          <DetailSection title="Description" paragraphs={details.description}>
-            {details.demo && (
-              <ExternalLink href={details.demo.href}>{details.demo.label}</ExternalLink>
-            )}
-          </DetailSection>
+          <DetailSection
+            title="Description"
+            paragraphs={details.description}
+            link={details.descriptionLink}
+          />
           <DetailSection title="Tech stack" paragraphs={details.techStack} />
-          {details.role && <DetailSection title="My role" paragraphs={details.role} />}
+          {details.role && (
+            <DetailSection title="My role" paragraphs={details.role} link={details.roleLink} />
+          )}
           {details.retrospectives?.length ? (
             <DetailSection title="Retrospectives" paragraphs={details.retrospectives} />
           ) : null}

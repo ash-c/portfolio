@@ -25,7 +25,7 @@ const expectSecureExternalLink = (link: HTMLElement, href: string) => {
 const getSection = (name: string) =>
   screen.getByRole('heading', { level: 2, name }).closest('section') as HTMLElement;
 
-it('shows the APS case study in fixed sections with the demo under Description', () => {
+it('shows the APS case study in fixed sections with the product link under Description and the demo under My role', () => {
   renderDetail('/projects/access-aps');
 
   expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
@@ -40,9 +40,10 @@ it('shows the APS case study in fixed sections with the demo under Description',
   );
   expect(description.getByText(/Access Evo/)).toHaveTextContent(/Copilot AI/);
   expectSecureExternalLink(
-    description.getByRole('link', { name: 'Watch the APS NZ Tax demo on YouTube' }),
-    'https://www.youtube.com/watch?v=yV0DkaFV2pM',
+    description.getByRole('link', { name: 'Learn more about Access APS' }),
+    'https://www.theaccessgroup.com/en-au/products/aps/',
   );
+  expect(description.getAllByRole('link')).toHaveLength(1);
 
   const techStack = within(getSection('Tech stack'));
   const stackSummary = techStack.getByText(/built with TypeScript/);
@@ -66,6 +67,10 @@ it('shows the APS case study in fixed sections with the demo under Description',
   );
   expect(role.queryByText(/Devin/)).not.toBeInTheDocument();
   expect(role.queryByText(/built and maintained by a team/)).not.toBeInTheDocument();
+  expectSecureExternalLink(
+    role.getByRole('link', { name: 'Watch the APS NZ Tax demo on YouTube' }),
+    'https://www.youtube.com/watch?v=yV0DkaFV2pM',
+  );
 
   expect(screen.queryByRole('heading', { name: /Retrospective|Demo/ })).not.toBeInTheDocument();
   expect(screen.queryByText(/ArmorCode|SonarQube|Mend\b/)).not.toBeInTheDocument();

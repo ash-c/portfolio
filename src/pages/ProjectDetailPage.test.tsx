@@ -129,6 +129,7 @@ it('shows optional link, role, and retrospectives only when provided', () => {
       title: 'Full Project',
       description: 'Summary',
       techStack: ['Go'],
+      image: { src: 'full-project.jpg', alt: 'Full Project logo' },
       link: 'https://example.com/full',
       details: {
         description: ['First paragraph', 'Second paragraph'],
@@ -143,6 +144,7 @@ it('shows optional link, role, and retrospectives only when provided', () => {
       title: 'Personal Project',
       description: 'Summary',
       techStack: ['Rust'],
+      image: { src: 'personal-project.jpg', alt: 'Personal Project logo' },
       details: { description: ['Intro'], techStack: ['Built with Rust'], retrospectives: [] },
     },
   ];

@@ -37,8 +37,9 @@ it('shows the real projects in order with their summaries and technologies', () 
     screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
   ).toEqual(['Portfolio Website', 'Access APS']);
 
-  for (const { title, description, techStack } of projects) {
+  for (const { title, description, techStack, image } of projects) {
     const card = within(cardFor(title));
+    expect(card.getByRole('img', { name: image.alt })).toBeVisible();
     expect(card.getByText(description)).toBeVisible();
     for (const technology of techStack) {
       expect(card.getByText(technology)).toBeVisible();
@@ -105,6 +106,7 @@ it('renders any number of additional projects, preferring detail pages over exte
       title: 'External Tool',
       description: 'A much longer description '.repeat(12).trim(),
       techStack: ['Go', 'gRPC', 'Kubernetes', 'PostgreSQL', 'Terraform', 'Docker', 'Redis'],
+      image: { src: 'external-tool.jpg', alt: 'External Tool logo' },
       link: 'https://example.com/tool',
     },
     {
@@ -112,6 +114,7 @@ it('renders any number of additional projects, preferring detail pages over exte
       title: 'Detailed Library',
       description: 'A library with both a detail page and a public site.',
       techStack: ['TypeScript'],
+      image: { src: 'detailed-library.jpg', alt: 'Detailed Library logo' },
       link: 'https://example.com/library',
       details: { description: ['Intro'], techStack: [] },
     },
@@ -120,6 +123,7 @@ it('renders any number of additional projects, preferring detail pages over exte
       title: 'Odd One Out',
       description: 'A summary-only card in an incomplete final row.',
       techStack: ['Rust'],
+      image: { src: 'odd-one-out.jpg', alt: 'Odd One Out logo' },
     },
   ];
 

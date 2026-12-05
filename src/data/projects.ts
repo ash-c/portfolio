@@ -27,6 +27,16 @@ export const projects: Project[] = [
     title: 'Portfolio Website',
     description: 'I designed and built this portfolio to share my work, experience, and interests.',
     techStack: ['React', 'TypeScript', 'Chakra UI'],
+    details: {
+      description: [
+        'I designed and built this portfolio to share my work, experience, and interests. It is a single-page React application styled with Chakra UI and deployed to Netlify.',
+        'The site is tested end to end: unit tests cover every page, and browser tests run accessibility scans and visual regression checks on every change.',
+      ],
+      techStack: [
+        'The app is built with React 19 and TypeScript, styled with Chakra UI 3, routed with react-router-dom 7, and bundled with webpack 5.',
+        'Testing uses Vitest with Testing Library for unit tests and Playwright for browser tests across Chromium, Firefox, WebKit and an emulated mobile viewport. CI runs lint, typecheck, coverage, the production build, and the browser suite before deploy.',
+      ],
+    },
   },
   {
     slug: 'access-aps',

@@ -3,7 +3,11 @@ import { expect, gotoRoute, routes, test } from './fixtures';
 
 const wcagTags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'];
 
-const auditedRoutes = [...routes, { path: '/projects/access-aps', heading: 'Access APS' }];
+const auditedRoutes = [
+  ...routes,
+  { path: '/projects/portfolio-website', heading: 'Portfolio Website' },
+  { path: '/projects/access-aps', heading: 'Access APS' },
+];
 
 test.describe('accessibility (axe, WCAG 2.2 A/AA)', () => {
   for (const { path, heading } of auditedRoutes) {

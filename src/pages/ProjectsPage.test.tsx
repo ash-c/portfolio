@@ -50,39 +50,37 @@ it('shows the real projects in order with their summaries and technologies', () 
   expect(screen.queryByText(/Replace these placeholders/)).not.toBeInTheDocument();
 });
 
-it('shows the portfolio as a summary-only card without any call to action', () => {
-  renderWithProviders(<ProjectsPage />);
-
-  const card = within(cardFor('Portfolio Website'));
-  expect(card.queryByRole('link')).not.toBeInTheDocument();
-  expect(card.queryByRole('button')).not.toBeInTheDocument();
-  expect(card.queryByText(/View Project|Read more/)).not.toBeInTheDocument();
-  expect(screen.queryByRole('link', { name: 'Portfolio Website' })).not.toBeInTheDocument();
-});
-
-it('gives the APS card a single title link to its detail page', () => {
+it('gives each real card a single title link to its detail page', () => {
   renderWithProviders(<ProjectsPage />);
 
   const links = screen.getAllByRole('link');
-  expect(links).toHaveLength(1);
-  const [link] = links;
-  expect(link).toHaveAccessibleName('Access APS');
-  expect(link).toHaveTextContent(/^Access APS$/);
-  expect(link).toHaveAttribute('href', '/projects/access-aps');
-  expect(link).not.toHaveAttribute('target');
+  expect(links.map((link) => link.textContent)).toEqual(['Portfolio Website', 'Access APS']);
 
-  const heading = screen.getByRole('heading', { level: 2, name: 'Access APS' });
-  expect(heading).toContainElement(link);
-  const card = within(cardFor('Access APS'));
-  expect(card.getByText(/I build APS NZ Tax/)).toBeVisible();
-  expect(card.getByText('Kafka')).toBeVisible();
-  expect(card.getByText('Read more')).toBeVisible();
-  expect(card.getAllByRole('link')).toEqual([link]);
-  expect(card.queryByRole('button')).not.toBeInTheDocument();
+  for (const [title, href] of [
+    ['Portfolio Website', '/projects/portfolio-website'],
+    ['Access APS', '/projects/access-aps'],
+  ]) {
+    const link = screen.getByRole('link', { name: title });
+    expect(link).toHaveTextContent(new RegExp(`^${title}$`));
+    expect(link).toHaveAttribute('href', href);
+    expect(link).not.toHaveAttribute('target');
+
+    expect(screen.getByRole('heading', { level: 2, name: title })).toContainElement(link);
+    const card = within(cardFor(title));
+    expect(card.getByText('Read more')).toBeVisible();
+    expect(card.getAllByRole('link')).toEqual([link]);
+    expect(card.queryByRole('button')).not.toBeInTheDocument();
+    expect(card.queryByText('View Project')).not.toBeInTheDocument();
+  }
+
+  expect(within(cardFor('Portfolio Website')).getByText('Chakra UI')).toBeVisible();
+  const aps = within(cardFor('Access APS'));
+  expect(aps.getByText(/I build APS NZ Tax/)).toBeVisible();
+  expect(aps.getByText('Kafka')).toBeVisible();
   expect(screen.queryByText(/youtube/i)).not.toBeInTheDocument();
 });
 
-it('opens the APS detail route when the focused card is activated with Enter', async () => {
+it('opens the detail route when a focused card is activated with Enter', async () => {
   const { user } = renderWithProviders(
     <Routes>
       <Route path="/projects" element={<ProjectsPage />} />
@@ -91,6 +89,8 @@ it('opens the APS detail route when the focused card is activated with Enter', a
     { initialEntries: ['/projects'] },
   );
 
+  await user.tab();
+  expect(screen.getByRole('link', { name: 'Portfolio Website' })).toHaveFocus();
   await user.tab();
   expect(screen.getByRole('link', { name: 'Access APS' })).toHaveFocus();
   await user.keyboard('{Enter}');
@@ -139,7 +139,7 @@ it('renders any number of additional projects, preferring detail pages over exte
     expect(within(cardFor('Detailed Library')).getByText('Read more')).toBeVisible();
 
     expect(within(cardFor('Odd One Out')).queryByRole('link')).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link')).toHaveLength(3);
+    expect(screen.getAllByRole('link')).toHaveLength(4);
   });
 
   expect(projects.map(({ slug }) => slug)).toEqual(['portfolio-website', 'access-aps']);

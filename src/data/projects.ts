@@ -1,8 +1,14 @@
 import apsNzTaxClientReturns from '../assets/aps-nz-tax-client-returns.jpg';
+import mtTaranaki from '../assets/mt-taranaki.jpg';
 
 export type ProjectLink = {
   label: string;
   href: string;
+};
+
+export type ProjectImage = {
+  src: string;
+  alt: string;
 };
 
 export type ProjectDetails = {
@@ -20,6 +26,7 @@ export type Project = {
   title: string;
   description: string;
   techStack: string[];
+  image: ProjectImage;
   link?: string;
   details?: ProjectDetails;
 };
@@ -30,6 +37,7 @@ export const projects: Project[] = [
     title: 'Portfolio Website',
     description: 'I designed and built this portfolio to share my work, experience, and interests.',
     techStack: ['React', 'TypeScript', 'Chakra UI'],
+    image: { src: mtTaranaki, alt: "Mount Taranaki, the portfolio site's hero image" },
     details: {
       description: [
         'I designed and built this portfolio to share my work, experience, and interests. It is a single-page React application styled with Chakra UI and deployed to Netlify.',
@@ -47,6 +55,7 @@ export const projects: Project[] = [
     description:
       "At The Access Group NZ, I build APS NZ Tax, which lets accountants prepare and file tax returns with IRD and reconcile their clients' tax positions.",
     techStack: ['TypeScript', 'React', 'Serverless', 'AWS', 'DynamoDB', 'MySQL', 'Kafka'],
+    image: { src: apsNzTaxClientReturns, alt: 'The APS NZ Tax client returns list' },
     details: {
       description: [
         'Access APS is a complete practice management, tax and compliance suite for accounting firms in Australia and New Zealand. Workflow, timesheets and billing, CRM, reporting, the XPA ledger and tax software all sit together in one connected platform.',

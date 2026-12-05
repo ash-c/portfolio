@@ -1,8 +1,18 @@
-import { Box, Container, Heading, HStack, SimpleGrid, Tag, Text, VStack } from '@chakra-ui/react';
+import {
+  Box,
+  Container,
+  Heading,
+  HStack,
+  Image,
+  SimpleGrid,
+  Tag,
+  Text,
+  VStack,
+} from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
 import { getProjectDetailPath, projects, type Project } from '../data/projects';
 
-const cardRows = 4;
+const cardRows = 5;
 
 const cardStyles = {
   display: 'grid',
@@ -79,6 +89,14 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
   return (
     <Box {...(link ? linkedCardStyles : cardStyles)}>
+      <Image
+        src={project.image.src}
+        alt={project.image.alt}
+        boxSize={16}
+        objectFit="cover"
+        borderRadius="md"
+        mb={2}
+      />
       <Heading as="h2" size="md" mb={2}>
         <ProjectCardTitle project={project} link={link} />
       </Heading>

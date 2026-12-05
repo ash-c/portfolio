@@ -10,6 +10,7 @@ import {
   VStack,
 } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
+import { HeroSection } from '../components/projects/HeroSection';
 import { getProjectDetailPath, projects, type Project } from '../data/projects';
 
 const cardRows = 4;
@@ -125,21 +126,17 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
 export const ProjectsPage = () => {
   return (
-    <Container maxW="6xl" px={4} py={8}>
-      <VStack align="flex-start" gap={6}>
-        <Heading as="h1" size="lg">
-          Projects
-        </Heading>
-        <Text color="gray.500" maxW="2xl">
-          A selection of my personal projects and professional work.
-        </Text>
-
-        <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={6} rowGap={0} w="full">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </SimpleGrid>
-      </VStack>
-    </Container>
+    <>
+      <HeroSection />
+      <Container maxW="6xl" px={4} py={8}>
+        <VStack align="flex-start" gap={6}>
+          <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={6} rowGap={0} w="full">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </SimpleGrid>
+        </VStack>
+      </Container>
+    </>
   );
 };

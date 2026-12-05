@@ -1,6 +1,7 @@
 import accessApsIcon from '../assets/access-aps-icon.png';
 import apsNzTaxClientReturns from '../assets/aps-nz-tax-client-returns.jpg';
 import mtTaranaki from '../assets/mt-taranaki.jpg';
+import { mtTaranakiCredit, type PhotoCredit } from './photoCredits';
 
 export type ProjectLink = {
   label: string;
@@ -10,6 +11,7 @@ export type ProjectLink = {
 export type ProjectImage = {
   src: string;
   alt: string;
+  credit?: PhotoCredit;
 };
 
 export type ProjectDetails = {
@@ -38,7 +40,11 @@ export const projects: Project[] = [
     title: 'Portfolio Website',
     description: 'I designed and built this portfolio to share my work, experience, and interests.',
     techStack: ['React', 'TypeScript', 'Chakra UI'],
-    image: { src: mtTaranaki, alt: "Mount Taranaki, the portfolio site's hero image" },
+    image: {
+      src: mtTaranaki,
+      alt: "Mount Taranaki, the portfolio site's hero image",
+      credit: mtTaranakiCredit,
+    },
     details: {
       description: [
         'I designed and built this portfolio to share my work, experience, and interests. It is a single-page React application styled with Chakra UI and deployed to Netlify.',

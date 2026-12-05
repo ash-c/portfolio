@@ -93,6 +93,11 @@ test.describe('navigation', () => {
         href: /^https:\/\/www\.linkedin\.com\/in\/ashcrockett\/?$/,
       },
       {
+        region: page.getByRole('contentinfo'),
+        name: 'Sophie Turner',
+        href: 'https://unsplash.com/@sophie_turner',
+      },
+      {
         region: page.getByRole('main'),
         name: 'Connect on LinkedIn',
         href: /^https:\/\/www\.linkedin\.com\/in\/ashcrockett\/?$/,

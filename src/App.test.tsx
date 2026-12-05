@@ -72,3 +72,37 @@ it('navigates from Home to Projects and back via the header', async () => {
   expect(await screen.findByRole('heading', { level: 1, name: 'Ash Crockett' })).toBeVisible();
   expect(window.location.pathname).toBe('/');
 });
+
+it.each([
+  { path: '/', heading: 'Ash Crockett', credited: ['Sophie Turner'], uncredited: ['Hippopx'] },
+  {
+    path: '/projects',
+    heading: 'Projects',
+    credited: ['Sophie Turner', 'Hippopx'],
+    uncredited: [],
+  },
+  {
+    path: '/projects/portfolio-website',
+    heading: 'Portfolio Website',
+    credited: ['Sophie Turner'],
+    uncredited: ['Hippopx'],
+  },
+  {
+    path: '/projects/access-aps',
+    heading: 'Access APS',
+    credited: [],
+    uncredited: ['Sophie Turner', 'Hippopx'],
+  },
+])('credits only the photos shown on $path', async ({ path, heading, credited, uncredited }) => {
+  window.history.replaceState(null, '', path);
+  render(<App />);
+
+  expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeVisible();
+  const footer = within(screen.getByRole('contentinfo'));
+  for (const name of credited) {
+    expect(footer.getByRole('link', { name })).toBeVisible();
+  }
+  for (const name of uncredited) {
+    expect(footer.queryByRole('link', { name })).not.toBeInTheDocument();
+  }
+});

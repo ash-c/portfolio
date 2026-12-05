@@ -1,3 +1,5 @@
+import apsNzTaxClientReturns from '../assets/aps-nz-tax-client-returns.jpg';
+
 export type ProjectLink = {
   label: string;
   href: string;
@@ -60,6 +62,7 @@ export const projects: Project[] = [
         'Along the way, I led the technical planning for moving tax return preparation to the cloud and built its first iteration, replacing workflows in desktop software that is approximately 30 years old.',
         'More recently, I have been working across other parts of APS, mostly on security fixes and infrastructure-as-code hardening.',
       ],
+      heroImage: apsNzTaxClientReturns,
       descriptionLink: {
         label: 'Learn more about Access APS',
         href: 'https://www.theaccessgroup.com/en-au/products/aps/',

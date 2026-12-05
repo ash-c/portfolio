@@ -10,6 +10,10 @@ import {
   VStack,
 } from '@chakra-ui/react';
 import { Link as RouterLink } from 'react-router-dom';
+import { usePhotoCredit } from '../components/PhotoCredits';
+import heroImage from '../assets/te-rewa-rewa-bridge.jpg';
+import { HeroSection } from '../components/HeroSection';
+import { teRewaRewaBridgeCredit } from '../data/photoCredits';
 import { getProjectDetailPath, projects, type Project } from '../data/projects';
 
 const cardRows = 4;
@@ -88,6 +92,7 @@ const ProjectCardTitle = ({ project, link }: { project: Project; link?: CardLink
 
 const ProjectCard = ({ project }: { project: Project }) => {
   const link = cardLinkFor(project);
+  usePhotoCredit(project.image.credit);
 
   return (
     <Box {...(link ? linkedCardStyles : cardStyles)}>
@@ -125,21 +130,24 @@ const ProjectCard = ({ project }: { project: Project }) => {
 
 export const ProjectsPage = () => {
   return (
-    <Container maxW="6xl" px={4} py={8}>
-      <VStack align="flex-start" gap={6}>
-        <Heading as="h1" size="lg">
+    <>
+      <HeroSection image={heroImage} credit={teRewaRewaBridgeCredit}>
+        <Heading as="h1" size={{ base: '4xl', md: '6xl' }} color="white">
           Projects
         </Heading>
-        <Text color="gray.500" maxW="2xl">
+        <Text fontSize="lg" color="whiteAlpha.900">
           A selection of my personal projects and professional work.
         </Text>
-
-        <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={6} rowGap={0} w="full">
-          {projects.map((project) => (
-            <ProjectCard key={project.slug} project={project} />
-          ))}
-        </SimpleGrid>
-      </VStack>
-    </Container>
+      </HeroSection>
+      <Container maxW="6xl" px={4} py={8}>
+        <VStack align="flex-start" gap={6}>
+          <SimpleGrid columns={{ base: 1, md: 2 }} columnGap={6} rowGap={0} w="full">
+            {projects.map((project) => (
+              <ProjectCard key={project.slug} project={project} />
+            ))}
+          </SimpleGrid>
+        </VStack>
+      </Container>
+    </>
   );
 };

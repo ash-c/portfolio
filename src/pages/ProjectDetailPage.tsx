@@ -1,6 +1,8 @@
-import { Box, Container, Heading, Link as ChakraLink, Stack, Text } from '@chakra-ui/react';
+import { Container, Heading, Link as ChakraLink, Stack, Text } from '@chakra-ui/react';
 import { Link as RouterLink, useParams } from 'react-router-dom';
 import mtTaranaki from '../assets/mt-taranaki.jpg';
+import { HeroSection } from '../components/HeroSection';
+import { mtTaranakiCredit } from '../data/photoCredits';
 import { findProjectWithDetails, type ProjectLink } from '../data/projects';
 
 const linkStyles = {
@@ -47,8 +49,6 @@ const DetailSection = ({ title, paragraphs, link }: DetailSectionProps) => (
   </Stack>
 );
 
-const fadeOutMask = 'linear-gradient(to bottom, black 50%, transparent 100%)';
-
 export const ProjectDetailPage = () => {
   const { slug } = useParams();
   const project = findProjectWithDetails(slug);
@@ -74,29 +74,21 @@ export const ProjectDetailPage = () => {
 
   return (
     <>
-      <Box position="relative" minH={{ base: '24rem', md: '50vh' }} display="flex">
-        <Box
-          aria-hidden="true"
-          position="absolute"
-          inset={0}
-          backgroundImage={`url(${details.heroImage ?? mtTaranaki})`}
-          backgroundSize="cover"
-          backgroundPosition="center"
-          opacity={0.5}
-          css={{ maskImage: fadeOutMask, WebkitMaskImage: fadeOutMask }}
-        />
-        <Container position="relative" maxW="3xl" px={4} py={8} display="flex">
-          <Stack align="flex-start" justify="space-between" gap={8} flex={1}>
-            <BackToProjectsLink />
-            <Stack align="flex-start" gap={4}>
-              <Heading as="h1" size="4xl">
-                {title}
-              </Heading>
-              {link && <ExternalLink href={link}>{`Visit ${title}`}</ExternalLink>}
-            </Stack>
+      <HeroSection
+        variant="faded"
+        image={details.heroImage ?? mtTaranaki}
+        credit={details.heroImage ? undefined : mtTaranakiCredit}
+      >
+        <Stack align="flex-start" justify="space-between" gap={8} flex={1}>
+          <BackToProjectsLink />
+          <Stack align="flex-start" gap={4}>
+            <Heading as="h1" size="4xl">
+              {title}
+            </Heading>
+            {link && <ExternalLink href={link}>{`Visit ${title}`}</ExternalLink>}
           </Stack>
-        </Container>
-      </Box>
+        </Stack>
+      </HeroSection>
 
       <Container maxW="3xl" px={4} py={8}>
         <Stack gap={8}>

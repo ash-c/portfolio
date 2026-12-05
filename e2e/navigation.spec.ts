@@ -64,6 +64,7 @@ test.describe('navigation', () => {
     // Click over the card's cue text, not the title, to prove the stretched link covers the card.
     const cue = page.getByRole('main').getByText('Read more', { exact: true }).first();
     await expect(cue).toBeVisible();
+    await cue.scrollIntoViewIfNeeded();
     const box = (await cue.boundingBox())!;
     await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
     await expect(page).toHaveURL(/\/projects\/[a-z0-9-]+$/);

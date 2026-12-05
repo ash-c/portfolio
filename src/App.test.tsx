@@ -35,6 +35,14 @@ it('opens the APS detail page directly at /projects/access-aps', async () => {
   expect(screen.getByRole('link', { name: 'Watch the APS NZ Tax demo on YouTube' })).toBeVisible();
 });
 
+it('opens the portfolio detail page directly at /projects/portfolio-website', async () => {
+  window.history.replaceState(null, '', '/projects/portfolio-website');
+  render(<App />);
+
+  expect(await screen.findByRole('heading', { level: 1, name: 'Portfolio Website' })).toBeVisible();
+  expect(screen.getByText(/Playwright for browser tests/)).toBeVisible();
+});
+
 it('navigates from the APS card to its detail page and back to projects', async () => {
   const user = userEvent.setup();
   window.history.replaceState(null, '', '/projects');

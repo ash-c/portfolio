@@ -80,18 +80,42 @@ it('returns to the projects list from the back link', async () => {
   expect(screen.getByRole('heading', { level: 1, name: 'Projects list' })).toBeVisible();
 });
 
-it.each(['/projects/not-a-project', '/projects/portfolio-website'])(
-  'shows a recovery link when %s has no detail page',
-  async (path) => {
-    const { user } = renderDetail(path);
+it('shows the portfolio with description and tech stack only', () => {
+  renderDetail('/projects/portfolio-website');
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Project not found' })).toBeVisible();
-    expect(screen.queryByText('Portfolio Website')).not.toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 1, name: 'Portfolio Website' })).toBeVisible();
+  expect(
+    screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent),
+  ).toEqual(['Description', 'Tech stack']);
 
-    await user.click(screen.getByRole('link', { name: 'Back to projects' }));
-    expect(screen.getByRole('heading', { level: 1, name: 'Projects list' })).toBeVisible();
-  },
-);
+  const description = within(getSection('Description'));
+  expect(description.getByText(/single-page React application/)).toHaveTextContent(
+    /deployed to Netlify/,
+  );
+  expect(description.getByText(/tested end to end/)).toHaveTextContent(/visual regression checks/);
+
+  const techStack = within(getSection('Tech stack'));
+  const stackSummary = techStack.getByText(/built with React 19/);
+  for (const technology of ['TypeScript', 'Chakra UI 3', 'react-router-dom 7', 'webpack 5']) {
+    expect(stackSummary).toHaveTextContent(technology);
+  }
+  expect(techStack.getByText(/Playwright for browser tests/)).toHaveTextContent(
+    /Chromium, Firefox, WebKit/,
+  );
+
+  expect(screen.queryByRole('heading', { name: 'My role' })).not.toBeInTheDocument();
+  expect(screen.queryByRole('link', { name: /^Visit/ })).not.toBeInTheDocument();
+});
+
+it('shows a recovery link when a project has no detail page', async () => {
+  const { user } = renderDetail('/projects/not-a-project');
+
+  expect(screen.getByRole('heading', { level: 1, name: 'Project not found' })).toBeVisible();
+  expect(screen.queryByText('Portfolio Website')).not.toBeInTheDocument();
+
+  await user.click(screen.getByRole('link', { name: 'Back to projects' }));
+  expect(screen.getByRole('heading', { level: 1, name: 'Projects list' })).toBeVisible();
+});
 
 it('shows optional link, role, and retrospectives only when provided', () => {
   const extra: Project[] = [

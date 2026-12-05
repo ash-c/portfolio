@@ -24,17 +24,15 @@ it('opens the projects page directly at /projects', async () => {
   render(<App />);
 
   expect(await screen.findByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
-  expect(screen.getByRole('heading', { level: 2, name: 'Access APS NZ' })).toBeVisible();
+  expect(screen.getByRole('heading', { level: 2, name: 'Access APS' })).toBeVisible();
 });
 
-it('opens the APS detail page directly at /projects/access-aps-nz', async () => {
-  window.history.replaceState(null, '', '/projects/access-aps-nz');
+it('opens the APS detail page directly at /projects/access-aps', async () => {
+  window.history.replaceState(null, '', '/projects/access-aps');
   render(<App />);
 
-  expect(await screen.findByRole('heading', { level: 1, name: 'Access APS NZ' })).toBeVisible();
-  expect(
-    screen.getByRole('link', { name: 'Watch the APS NZ software demo on YouTube' }),
-  ).toBeVisible();
+  expect(await screen.findByRole('heading', { level: 1, name: 'Access APS' })).toBeVisible();
+  expect(screen.getByRole('link', { name: 'Watch the APS NZ Tax demo on YouTube' })).toBeVisible();
 });
 
 it('navigates from the APS card to its detail page and back to projects', async () => {
@@ -42,9 +40,9 @@ it('navigates from the APS card to its detail page and back to projects', async 
   window.history.replaceState(null, '', '/projects');
   render(<App />);
 
-  await user.click(await screen.findByRole('link', { name: 'Access APS NZ' }));
-  expect(await screen.findByRole('heading', { level: 1, name: 'Access APS NZ' })).toBeVisible();
-  expect(window.location.pathname).toBe('/projects/access-aps-nz');
+  await user.click(await screen.findByRole('link', { name: 'Access APS' }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Access APS' })).toBeVisible();
+  expect(window.location.pathname).toBe('/projects/access-aps');
 
   await user.click(screen.getByRole('link', { name: 'Back to projects' }));
   expect(await screen.findByRole('heading', { level: 1, name: 'Projects' })).toBeVisible();
